@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #090B0F;
+  --color-charcoal: #12151B;
+  --color-charcoal-elevated: #181C24;
+  --color-ivory: #F5F3EF;
+  --color-ivory-muted: #EAE6DF;
+  --color-gold: #C8A66A;
+  --color-gold-light: #DFC28E;
+  --color-gold-deep: #A6854B;
+  --color-slate-muted: #9297A1;
+
+  --font-display: "Sora", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-obsidian: #090B0F;
+    --bg-charcoal: #12151B;
+    --bg-ivory: #F5F3EF;
+    --accent-gold: #C8A66A;
+    --text-muted: #9297A1;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #090B0F;
+    color: #F5F3EF;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Prevent iOS Safari zoom on form inputs and enforce tactile tap targets */
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  :focus-visible {
+    outline: 2px solid #C8A66A;
+    outline-offset: 3px;
+  }
+}
+
+/* Accessible visually-hidden utility per Modern Web Guidance */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Editorial Eyebrow Typography */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* Architectural Grid Background Overlay */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 243, 239, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 243, 239, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Native <dialog> modal scroll containment & top-layer motion per Modern Web Guidance */
+dialog.veyora-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(200, 166, 106, 0.26);
+  background-color: #090B0F;
+  color: #F5F3EF;
+  max-width: min(68rem, calc(100vw - 1.5rem));
+  max-height: min(90svh, 54rem);
+  width: 100%;
+  box-shadow: 0 32px 90px -20px rgba(0, 0, 0, 0.85);
+}
+
+dialog.veyora-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.veyora-dialog::backdrop {
+  background-color: rgba(9, 11, 15, 0.82);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.veyora-dialog {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    transition:
+      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.28s allow-discrete,
+      overlay 0.28s allow-discrete;
+  }
+
+  dialog.veyora-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.veyora-dialog[open] {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+  }
+
+  dialog.veyora-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.28s ease-out,
+      display 0.28s allow-discrete,
+      overlay 0.28s allow-discrete;
+  }
+
+  dialog.veyora-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.veyora-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* Native Mobile Navigation Drawer <dialog> */
+dialog.veyora-mobile-drawer {
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100svh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+dialog.veyora-mobile-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.veyora-mobile-drawer::backdrop {
+  background-color: rgba(9, 11, 15, 0.78);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.veyora-mobile-drawer .drawer-panel {
+    transform: translateX(100%);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  dialog.veyora-mobile-drawer[open] .drawer-panel {
+    transform: translateX(0);
+  }
+
+  @starting-style {
+    dialog.veyora-mobile-drawer[open] .drawer-panel {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/* Scroll Reveal Choreography — defaults to visible when reduced motion is preferred */
+.reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-item.reveal-pending {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  .reveal-item.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Subtle Ambient Architectural Float */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes goldPulse {
+    0%, 100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 0.85;
+    }
+  }
+
+  .animate-gold-pulse {
+    animation: goldPulse 4.5s ease-in-out infinite;
+  }
+}
+
+/* Non-intrusive :user-invalid support on light inquiry surfaces */
+.inquiry-input:user-invalid {
+  border-color: #9E2A2B;
+}
